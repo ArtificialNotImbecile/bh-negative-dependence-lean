@@ -27,15 +27,31 @@ For $0<q<1/e$ it is
 For $q\ge 1/e$ it equals 1. We use the [Gaussian dependence definition (11)](https://arxiv.org/pdf/2212.09706v4#page=5)
 and the [uniform true-null marginals of §5.1](https://arxiv.org/pdf/2212.09706v4#page=15).
 The factor $K_0/K$ matters. In this example the FDR stays below $q$ itself.
-The global-null Simes bound and Theorem 19 are unaffected.
+The global-null Simes bound and Theorem 19 are unaffected. The same example
+answers [Q478 in the Open Problems Catalog](https://github.com/10m-u/open-problems-catalog/blob/ca8d4d44ba3db527f19f28928c240168f545ecfe/problems/mathematics/mathematical-statistics.md#q478),
+which allows super-uniform true-null p-values.
+
+## Contribution and priority
+
+To the best of our knowledge, **this is the first public Lean 4 refutation of the
+§7 inequality above**. The [formal proof](BH.lean) also shows that the violation
+persists on an open interval of strictly negative correlations and proves the
+sharp two-test supremum for positive definite correlation matrices at every
+level $0<q\le 1/10$.
+
+[Roquain and Villers (2011), §4.1.2](https://arxiv.org/pdf/1002.2845#page=17)
+gave the two-test Gaussian construction at correlation $-1$ and computed its FDR
+as $3q/4$. [Lyu and Wang, §5.2](https://arxiv.org/pdf/2611.19589#page=10)
+also credit them for this result. Our priority claim is limited to the Lean
+formalization, based on searches of GitHub, arXiv and the citing literature
+through 31 December 2026.
+
+**Suggested citation**
+
+ArtificialNotImbecile (2026). [*A two-test counterexample to the BH conjecture for negative dependence*](https://github.com/ArtificialNotImbecile/bh-negative-dependence-lean/tree/8b3ae0d09ad98f608d50b8f0709e4e6d607a3b9d).
+Lean 4 proof, [commit `8b3ae0d`](https://github.com/ArtificialNotImbecile/bh-negative-dependence-lean/commit/8b3ae0d09ad98f608d50b8f0709e4e6d607a3b9d), 31 December 2026.
 
 ## The counterexample
-
-The two-test configuration and the value $3q/4$ are due to
-[Roquain and Villers (2011), §4.1.2](https://arxiv.org/pdf/1002.2845#page=17).
-See also [Lyu and Wang, §5.2](https://arxiv.org/pdf/2611.19589#page=10).
-This repository applies the 2011 example to the conjecture in Chi, Ramdas and Wang, including
-the extension to nonsingular correlations. We make no priority claim for the example.
 
 Fix $0<q\le 1/10$. Write $\Phi$ for the standard normal CDF. Take independent
 standard normal variables $Z,W$ and define

@@ -13,16 +13,16 @@ Chi, Ramdas and Wang propose in [§7 of *Multiple testing under negative depende
 that the Benjamini–Hochberg procedure on $K$ negatively Gaussian dependent p-values
 with $K_0$ true nulls satisfies
 
-$$
-\mathrm{FDR}(\mathrm{BH}_q) \le \frac{K_0}{K}\,\widetilde{s}_K(q).
-$$
+```math
+\mathrm{FDR}(\mathrm{BH}_q) \le \frac{K_0}{K} \widetilde{s}_K(q).
+```
 
 The function is defined in [equation (26)](https://arxiv.org/pdf/2212.09706v4#page=9).
 For $0<q<1/e$ it is
 
-$$
-\widetilde{s}_K(q)=\min\left(1,\,q+2q^2+\frac{9}{2}q^3+\frac{(eq)^4}{\sqrt{8\pi}(1-eq)}\right).
-$$
+```math
+\widetilde{s}_K(q)=\min\left(1, q+2q^2+\frac{9}{2}q^3+\frac{(eq)^4}{\sqrt{8\pi}(1-eq)}\right).
+```
 
 For $q\ge 1/e$ it equals 1. We use the [Gaussian dependence definition (11)](https://arxiv.org/pdf/2212.09706v4#page=5)
 and the [uniform true-null marginals of §5.1](https://arxiv.org/pdf/2212.09706v4#page=15).
@@ -40,15 +40,15 @@ the extension to nonsingular correlations. We make no priority claim for the exa
 Fix $0<q\le 1/10$. Write $\Phi$ for the standard normal CDF. Take independent
 standard normal variables $Z,W$ and define
 
-$$
+```math
 a=\Phi^{-1}(q/2),\qquad b=\Phi^{-1}(q),\qquad c=a+b<0.
-$$
+```
 
 The one-sided p-values are
 
-$$
-P_1=\Phi(Z),\qquad P_2=\Phi\left(c+\rho Z+\sqrt{1-\rho^2}\,W\right).
-$$
+```math
+P_1=\Phi(Z),\qquad P_2=\Phi\left(c+\rho Z+\sqrt{1-\rho^2} W\right).
+```
 
 The first null is true and $P_1$ is exactly uniform. The second mean is $c$.
 At $\rho=-1$ the comparison $P_2\le q$ is equivalent to $Z\ge a$.
@@ -69,8 +69,12 @@ Thus for each $q$ there exists $r\in(-1,0]$ such that **every** $\rho\in(-1,r)$
 violates the bound, with the same mean shift $c$. The interval endpoint is existential.
 
 There is also a matching upper bound. For any pair with exactly one true null
-and super-uniform null p-value $U$, the FDP is at most
-$(\mathbf{1}_{U\le q/2}+\mathbf{1}_{U\le q})/2$.
+and super-uniform null p-value $U$, the false discovery proportion satisfies
+
+```math
+\mathrm{FDP} \le \frac{1}{2}\left(\mathbf{1}_{U\le q/2}+\mathbf{1}_{U\le q}\right).
+```
+
 Consequently $3q/4$ is the exact supremum even over the nonsingular class.
 A bound of the form $C(K_0/K)q$ valid in general would require $C\ge 3/2$.
 

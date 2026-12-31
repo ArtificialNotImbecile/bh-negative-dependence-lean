@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=27mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{153546}
+\definecolor{blue}{HTML}{176771}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={A two-test counterexample to the BH conjecture for negative dependence}]{hyperref}
+\linespread{1.08}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{blue}\sffamily FALSE DISCOVERY RATE}
+\fancyhead[R]{\small\color{ink}\sffamily A LEAN 4 FORMALIZATION}
+\fancyfoot[L]{\footnotesize\color{ink}\sffamily Benjamini--Hochberg under negative Gaussian dependence}
+\fancyfoot[R]{\small\color{blue}\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\smallskip{\color{blue}\large\sffamily\bfseries #1}\par\nobreak}
+\DeclareMathOperator{\FDR}{FDR}
+\DeclareMathOperator{\FDP}{FDP}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sbound}{\widetilde s_K}
+\newcommand{\paper}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}A two-test counterexample to the BH\\[3pt]
+conjecture for negative dependence\par}
+\smallskip
+At level \(q=0.05\), two one-sided Gaussian tests with one true null give an exact
+false discovery rate of \(0.0375\). The proposed bound is less than \(0.028\).
+The violation persists for a positive definite correlation matrix.
+
+\heading{The proposed bound}
+Chi, Ramdas and Wang [1, \S7] ask whether, for \(K\) negatively Gaussian dependent
+p-values with \(K_0\) true nulls, Benjamini--Hochberg (BH) satisfies
+\[
+   \FDR(\mathrm{BH}_q)\ \le\ \frac{K_0}{K}\,\sbound(q). \tag{1}
+\]
+For \(0<q<1/e\), their equation (26) gives
+\[
+  \sbound(q)=\min\left\{1,\,
+  q+2q^2+\frac92q^3+\frac{(eq)^4}{\sqrt{8\pi}\,(1-eq)}\right\}.
+\]
+For \(q\ge 1/e\) the bound function is \(1\). The conjecture uses uniform null
+p-values and allows general alternative marginals [1, \S5.1].
+
+\heading{A sharp example with one true null}
+Fix \(0<q\le 1/10\). Let \(\Phi\) denote the standard normal CDF and put
+\[
+ a=\Phi^{-1}(q/2),\qquad b=\Phi^{-1}(q),\qquad c=a+b<0.
+\]
+Use the construction of Roquain and Villers [2, \S4.1.2], written here with
+lower tails. With \(Z\sim N(0,1)\), set
+\[
+       P_1=\Phi(Z),\qquad P_2=\Phi(c-Z).
+\]
+These are one-sided tests of nonnegative means against negative means with
+unit variances. The means are \(0,c\), so only the first null is true.
+Both p-values are increasing functions of their own coordinates of the
+Gaussian pair \((Z,-Z)\), with correlation \(-1\). The key identity is
+\(P_2\le q \iff Z\ge a\). BH rejects both hypotheses when both p-values are
+at most \(q\). Otherwise it rejects the smaller one if it is at most \(q/2\).
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Region & BH rejections & \(\FDP\) & Probability\\
+\midrule
+\(Z<a\) & First only & \(1\) & \(q/2\)\\
+\(a\le Z\le b\) & Both & \(1/2\) & \(q/2\)\\
+\(Z>b\) & No true null rejected & \(0\) & \(1-q\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(\FDR=q/2+(q/2)/2=3q/4\). This calculation applies the earlier
+two-test result to the specific mixed-null bound (1).
+
+\newpage
+\heading{Strict violation for every \(0<q\le 1/10\)}
+Since \(e<3\), \(\sqrt{8\pi}>4\) and \(1-eq>7/10\),
+\[
+ \frac{\sbound(q)}q
+ \le 1+2q+\frac92 q^2+\frac{81}{4(7/10)}q^3
+ <\frac{13}{10}.
+\]
+Consequently the right side of (1) is below \(13q/20\), whereas the
+example gives \(15q/20\). At \(q=1/20\) the same polynomial gives
+\(\sbound(1/20)/2<7/250\) and the exact FDR is \(3/80\).
+
+\heading{Positive definite correlation matrices}
+Let \(W\) be standard normal and independent of \(Z\). Keep \(P_1\) and \(c\)
+fixed and take
+\[
+ P_{2,\rho}=\Phi\!\left(c+\rho Z+\sqrt{1-\rho^2}\,W\right),\qquad -1<\rho<0 .
+\]
+The latent Gaussian pair has unit variances, covariance \(\rho\), and
+determinant \(1-\rho^2>0\). The only comparison involving the second p-value
+that can change the FDP is \(P_{2,\rho}\le q\). As \(\rho\downarrow-1\), this
+comparison stabilizes for each \(Z\ne a\). The exceptional event has
+probability zero. Dominated convergence gives
+\[
+ \lim_{\rho\downarrow-1}\FDR(\mathrm{BH}_q)=\frac{3q}{4}.
+\]
+For each such \(q\) there is an \(r\in(-1,0]\) such that the FDR exceeds
+\(7q/10\) for every \(-1<\rho<r\). This proves (1) false even with positive
+definiteness imposed.
+
+\heading{Sharpness and scope}
+With exactly one true null and a super-uniform null p-value \(U\), the bound
+\[
+ \FDP\ \le\ \tfrac12\left(\ind_{\{U\le q/2\}}+\ind_{\{U\le q\}}\right)
+\]
+gives \(\FDR\le 3q/4\). Together with the limit this proves that the
+supremum over nonsingular negatively correlated Gaussian pairs with one true null is
+\(3q/4\). Thus any uniform bound of the form \(C(K_0/K)q\) needs
+\(C\ge 3/2\). In this example the FDR stays below \(q\). The global-null
+Simes bound and Theorem 19 of [1] are unaffected.
+
+\heading{Sources and formal proof}
+{\small
+[1] Z. Chi, A. Ramdas and R. Wang.
+\paper{2212.09706v4}{Multiple testing under negative dependence},
+\S\S2, 5.1, 7 and (26).
+
+[2] E. Roquain and F. Villers.
+\paper{1002.2845}{Exact calculations for false discovery proportion with application to least favorable configurations}
+(2011), (25) and \S4.1.2. See also C. Lyu and R. Wang,
+\paper{2611.19589}{On the false discovery rate of one-sided p-values under Gaussian dependence}, \S5.2.
+
+\textbf{Verification.} The \href{https://github.com/ArtificialNotImbecile/bh-negative-dependence-lean}{Lean 4 project}
+derives the joint Gaussian laws, BH decisions and expectations using Mathlib.
+The main results are \texttt{BH.not\_conjecture} and \texttt{BH.sharp\_posdef}.}
+\end{document}

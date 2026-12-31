@@ -14,15 +14,14 @@ that the Benjamini–Hochberg procedure on $K$ negatively Gaussian dependent p-v
 with $K_0$ true nulls satisfies
 
 $$
-\operatorname{FDR}(\mathrm{BH}_q)\ \le\ \frac{K_0}{K}\,\widetilde{s}_K(q).
+\mathrm{FDR}(\mathrm{BH}_q) \le \frac{K_0}{K}\,\widetilde{s}_K(q).
 $$
 
 The function is defined in [equation (26)](https://arxiv.org/pdf/2212.09706v4#page=9).
 For $0<q<1/e$ it is
 
 $$
-\widetilde{s}_K(q)=\min\left\{1,\ q+2q^2+\frac{9}{2} q^3+
-\frac{(eq)^4}{\sqrt{8\pi}(1-eq)}\right\}.
+\widetilde{s}_K(q)=\min\left(1,\,q+2q^2+\frac{9}{2}q^3+\frac{(eq)^4}{\sqrt{8\pi}(1-eq)}\right).
 $$
 
 For $q\ge 1/e$ it equals 1. We use the [Gaussian dependence definition (11)](https://arxiv.org/pdf/2212.09706v4#page=5)
